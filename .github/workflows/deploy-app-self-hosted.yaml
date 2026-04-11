@@ -1,4 +1,4 @@
-name: deploy-python-app-self-hosted
+name: deploy-self-hosted
 
 on:
   workflow_dispatch:
