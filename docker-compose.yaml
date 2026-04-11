@@ -1,0 +1,5 @@
+services:
+  web:
+    image: ${DOCKERHUB_USERNAME}/python-app:latest
+    ports:
+      - "8000:8000"
