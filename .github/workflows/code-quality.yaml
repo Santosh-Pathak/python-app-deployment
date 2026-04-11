@@ -1,0 +1,39 @@
+# flake and bandit for code quality checks in python projects, ensuring adherence to coding standards and identifying potential issues.
+# SAST for static code analysis to identify vulnerabilities and security issues in the codebase, ensuring secure software development practices.
+name : code-quality
+
+on : 
+    workflow_call:
+
+
+jobs:
+    validate:
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                python-version : [ "3.13",   "3.14", "3.15", "3.16", "3.17", "3.18", "3.19", "3.20"]
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Set up Python ${{ matrix.python-version }}
+              uses: actions/setup-python@v5
+              with:
+                python-version: ${{ matrix.python-version }}
+                
+            - name: Install dependencies
+              run: |
+                python -m pip install --upgrade pip
+                pip install -r requirements-dev.txt
+
+            - name:  run Linter
+              run: flake8 .
+            
+            - name: run SAST (bandit)
+              run: bandit -r .
+
+
+
+                
+
