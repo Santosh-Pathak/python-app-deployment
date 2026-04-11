@@ -1,4 +1,4 @@
-from app.models import CooldownItem
+from app import store
 
 
 def test_health(client):
@@ -29,12 +29,12 @@ def test_create_item_redirect_and_listed(client):
     assert "optional" in page.text
 
 
-def test_delete_item(client, db_session):
+def test_delete_item(client):
     client.post("/items", data={"title": "Gone soon", "cooldown_days": "1"})
-    item = db_session.query(CooldownItem).first()
-    assert item is not None
+    items = store.list_items_newest_first()
+    assert len(items) == 1
 
-    response = client.post(f"/items/{item.id}/delete", follow_redirects=False)
+    response = client.post(f"/items/{items[0].id}/delete", follow_redirects=False)
     assert response.status_code == 303
 
     page = client.get("/")
