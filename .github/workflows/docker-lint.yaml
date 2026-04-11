@@ -1,0 +1,18 @@
+#docker-lint for checking Dockerfile syntax and best practices, ensuring container image quality and security.
+#CVEs for identifying and managing vulnerabilities in container images, ensuring secure software deployment and compliance.
+name : docker-lint
+
+on :
+    workflow_call:
+
+jobs:
+    docker-lint:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+            
+            - name: validate Dockerfile with hadolint
+              uses: hadolint/hadolint-action@v3.1.0
+              with:
+                dockerfile: Dockerfile # Path to your Dockerfile, adjust if it's in a different location
