@@ -11,7 +11,9 @@ templates = Jinja2Templates(directory=str(TEMPLATE_DIR))
 
 app = FastAPI(
     title="Cooldown List",
-    description="A simple patience game: list a want, wait it out, then decide calmly.",
+    description=(
+        "A simple patience game: list a want, wait it out, then decide calmly."
+    ),
     version="0.1.0",
 )
 

@@ -17,7 +17,11 @@ def test_home_empty(client):
 def test_create_item_redirect_and_listed(client):
     response = client.post(
         "/items",
-        data={"title": "Test gadget", "note": "optional", "cooldown_days": "14"},
+        data={
+            "title": "Test gadget",
+            "note": "optional",
+            "cooldown_days": "14",
+        },
         follow_redirects=False,
     )
     assert response.status_code == 303
@@ -34,7 +38,11 @@ def test_delete_item(client):
     items = store.list_items_newest_first()
     assert len(items) == 1
 
-    response = client.post(f"/items/{items[0].id}/delete", follow_redirects=False)
+    item_id = items[0].id
+    response = client.post(
+        f"/items/{item_id}/delete",
+        follow_redirects=False,
+    )
     assert response.status_code == 303
 
     page = client.get("/")
