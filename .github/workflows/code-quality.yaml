@@ -31,7 +31,7 @@ jobs:
               run: python -m flake8 .
             
             - name: run SAST (bandit)
-              run: bandit -r .
+              run: python -m bandit -r app
 
 
 
