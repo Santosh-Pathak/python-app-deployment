@@ -1,0 +1,35 @@
+name: DevSecOps Pipeline
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-lint:
+    uses: ./.github/workflows/docker-lint.yaml
+
+  code-quality:
+    uses: ./.github/workflows/code-quality.yaml
+
+  secret-scan:
+    uses: ./.github/workflows/secret-scan.yaml
+
+  dependency-check:
+    uses: ./.github/workflows/dependency-check.yaml
+
+  build-and-push:
+    needs:
+      - docker-lint
+      - code-quality
+      - secret-scan
+      - dependency-check
+    uses: ./.github/workflows/build-and-push.yaml
+    secrets: inherit
+
+  docker-scan:
+    needs:
+      - build-and-push
+    uses: ./.github/workflows/image-scan.yaml
+    secrets: inherit
