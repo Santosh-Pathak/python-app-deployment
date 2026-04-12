@@ -1,0 +1,26 @@
+# this will deploy the application to the server using SSH when called by the main workflow to production server
+name : deploy-to-server
+
+on:
+    workflow_call:
+
+jobs:
+    deploy-to-server:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Deploy to Server using SSH
+              uses: appleboy/ssh-action@v1.0.3
+              with:
+                host: ${{ secrets.EC2_SERVER_HOST }}
+                username: ${{ secrets.EC2_SERVER_USERNAME }}
+                key: ${{ secrets.EC2_SERVER_SSH_KEY }}
+                script: |
+                    echo "Pulling latest Docker image..."
+                    docker pull ${{ secrets.DOCKER_USERNAME }}/python-app:latest
+                    echo "Stopping existing container..."
+                    docker stop python-app || true
+                    echo "Removing existing container..."
+                    docker rm python-app || true
+                    echo "Running new container..."
+                    docker run -d --name python-app -p 80:80 ${{ secrets.DOCKER_USERNAME }}/python-app:latest
+
