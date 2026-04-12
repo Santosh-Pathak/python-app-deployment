@@ -16,11 +16,11 @@ jobs:
                 key: ${{ secrets.EC2_SERVER_SSH_KEY }}
                 script: |
                     echo "Pulling latest Docker image..."
-                    docker pull ${{ secrets.DOCKER_USERNAME }}/python-app:latest
+                    docker pull ${{ secrets.DOCKERHUB_USERNAME }}/python-app:latest
                     echo "Stopping existing container..."
                     docker stop python-app || true
                     echo "Removing existing container..."
                     docker rm python-app || true
                     echo "Running new container..."
-                    docker run -d --name python-app -p 80:80 ${{ secrets.DOCKER_USERNAME }}/python-app:latest
+                    docker run -d --name python-app -p 80:80 ${{ secrets.DOCKERHUB_USERNAME }}/python-app:latest
 
