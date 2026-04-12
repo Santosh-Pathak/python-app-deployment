@@ -35,3 +35,9 @@ jobs:
       - build-and-push
     uses: ./.github/workflows/image-scan.yaml
     secrets: inherit
+
+  deploy-to-server:
+      needs:
+        - docker-scan
+      uses: ./.github/workflows/deploy-to-server.yaml
+      secrets: inherit
